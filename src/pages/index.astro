@@ -35,6 +35,18 @@ const ways = [
 	title="The Table Church"
 	description="A church in Sachse, Texas, founded for full LGBTQ affirmation."
 >
+	<section class="holiday-notice" aria-labelledby="holiday-notice-title">
+		<h2 id="holiday-notice-title">
+			<span class="snowflake" aria-hidden="true">&#x2744;&#xFE0E;</span>
+			<span>Holiday Service Schedule</span>
+			<span class="snowflake" aria-hidden="true">&#x2744;&#xFE0E;</span>
+		</h2>
+		<ul>
+			<li><time datetime="2026-12-20T17:00:00-06:00">Sunday, December 20th</time><strong>Christmas Service at 5pm</strong></li>
+			<li><time datetime="2026-12-27">Sunday, December 27th</time><strong>No Service</strong></li>
+		</ul>
+	</section>
+
 	<section class="hero">
 		{heroVideo && (
 			<video
@@ -80,6 +92,61 @@ const ways = [
 </Layout>
 
 <style>
+	.holiday-notice {
+		padding: var(--space-lg) var(--page-gutter);
+		border-top: 3px solid var(--color-accent);
+		background: var(--color-band);
+		color: var(--color-ink-on-band);
+		text-align: center;
+	}
+
+	.holiday-notice h2 {
+		display: grid;
+		grid-template-columns: auto minmax(0, max-content) auto;
+		justify-content: center;
+		align-items: center;
+		gap: var(--space-xs);
+		margin-bottom: var(--space-sm);
+		font-size: var(--text-2xl);
+		line-height: 1.08;
+	}
+
+	.snowflake {
+		color: var(--color-accent);
+		font: 1.25rem/1 system-ui, sans-serif;
+	}
+
+	.holiday-notice ul {
+		display: flex;
+		justify-content: center;
+		gap: var(--space-sm) var(--space-xl);
+		flex-wrap: wrap;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.holiday-notice li {
+		display: grid;
+		gap: var(--space-xs);
+		padding: var(--space-sm) var(--space-md);
+	}
+
+	.holiday-notice strong {
+		font-size: var(--text-md);
+	}
+
+	@media (max-width: 40rem) {
+		.holiday-notice ul {
+			flex-direction: column;
+			gap: 0;
+		}
+
+		.holiday-notice li + li {
+			border-top: 1px solid var(--color-rule-on-band);
+		}
+	}
+
 	/* ── Hero · H1 Marquee ────────────────────────────────────────────────── */
 
 	.hero {
